@@ -1,8 +1,7 @@
 package main.kotlin.com.olddragon.model.character.classes
 
-enum class ClassePersonagem {
-    GUERREIRO,
-    LADINO,
-    MAGO,
-    CLERIGO
+interface ClassePersonagem {
+    val nome: String
+    fun aplicarBonusClasse(atributos: MutableMap<String, Int>)
+    fun habilidadesDeClasse(): List<String>
 }

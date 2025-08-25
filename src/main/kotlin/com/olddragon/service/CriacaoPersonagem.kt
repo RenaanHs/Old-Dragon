@@ -4,8 +4,25 @@ import main.kotlin.com.olddragon.model.character.Personagem
 import main.kotlin.com.olddragon.model.character.atributos.Atributos
 import main.kotlin.com.olddragon.model.character.classes.ClassePersonagem
 import main.kotlin.com.olddragon.model.character.raca.Raca
+import main.kotlin.com.olddragon.model.character.raca.*
+import main.kotlin.com.olddragon.model.character.classes.*
 import main.kotlin.com.olddragon.model.util.Dado
 import java.util.Scanner
+
+// Instâncias de raças
+private val racasDisponiveis = listOf(
+    Elfo(),
+    Anao(),
+    Humano()
+)
+
+// Instâncias de classes
+private val classesDisponiveis = listOf(
+    Guerreiro(),
+    Mago(),
+    Ladino(),
+    Clerigo()
+)
 
 class CriacaoPersonagemService {
 
@@ -50,13 +67,13 @@ class CriacaoPersonagemService {
     private fun escolherRaca(): Raca {
         while (true) {
             println("Escolha a raça:")
-            Raca.values().forEachIndexed { i, r -> println("${i + 1} - $r") }
+            racasDisponiveis.forEachIndexed { i, r -> println("${i + 1} - ${r.nome}") }
 
             val escolha = lerNumero()
-            if (escolha in 1..Raca.values().size) {
-                return Raca.values()[escolha - 1]
+            if (escolha in 1..racasDisponiveis.size) {
+                return racasDisponiveis[escolha - 1]
             } else {
-                println("❌ Opção inválida! Digite um número entre 1 e ${Raca.values().size}.")
+                println("❌ Opção inválida! Digite um número entre 1 e ${racasDisponiveis.size}.")
             }
         }
     }
@@ -64,14 +81,16 @@ class CriacaoPersonagemService {
     private fun escolherClasse(): ClassePersonagem {
         while (true) {
             println("\nEscolha a classe:")
-            ClassePersonagem.values().forEachIndexed { i, c -> println("${i + 1} - $c") }
+            classesDisponiveis.forEachIndexed { i, c -> println("${i + 1} - ${c.nome}") }
+
             val escolha = lerNumero()
-            if (escolha in 1..ClassePersonagem.values().size) {
-                return ClassePersonagem.values()[escolha - 1]
+            if (escolha in 1..classesDisponiveis.size) {
+                return classesDisponiveis[escolha - 1]
             }
-            println("❌ Opção inválida! Digite um número entre 1 e ${ClassePersonagem.values().size}.")
+            println("❌ Opção inválida! Digite um número entre 1 e ${classesDisponiveis.size}.")
         }
     }
+
 
     private fun escolherClasseAutomaticamente(atributos: Atributos): ClassePersonagem {
         println("\n=== Escolha automática de classe ===")
@@ -79,19 +98,22 @@ class CriacaoPersonagemService {
 
         val possiveis = mutableListOf<ClassePersonagem>()
 
-        if (atributos.forca >= 9) possiveis.add(ClassePersonagem.GUERREIRO)
-        if (atributos.destreza >= 9) possiveis.add(ClassePersonagem.LADINO)
-        if (atributos.inteligencia >= 9) possiveis.add(ClassePersonagem.MAGO)
-        if (atributos.sabedoria >= 9) possiveis.add(ClassePersonagem.CLERIGO)
+        if (atributos.forca >= 9) possiveis.add(Guerreiro())
+        if (atributos.destreza >= 9) possiveis.add(Ladino())
+        if (atributos.inteligencia >= 9) possiveis.add(Mago())
+        if (atributos.sabedoria >= 9) possiveis.add(Clerigo())
 
         if (possiveis.isEmpty()) {
             println("Nenhuma classe atende aos requisitos, você será um LADINO por padrão.")
-            return ClassePersonagem.LADINO
+            return Ladino()
         }
 
-        println("Com base nos seus atributos, você pode ser: $possiveis")
-        return possiveis.first() // pega a primeira opção válida
+        println("Com base nos seus atributos, você pode ser:")
+        possiveis.forEach { println("- ${it.nome}") }
+
+        return possiveis.first()
     }
+
 
     private fun escolherEstiloAtributos(): String {
         println("\nEscolha o estilo de geração de atributos:")
@@ -118,7 +140,6 @@ class CriacaoPersonagemService {
             }
         }
     }
-
 
     // ======== Estilo Clássico ========
     private fun gerarClassico(): Atributos {

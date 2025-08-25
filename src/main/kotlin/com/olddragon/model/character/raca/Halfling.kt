@@ -1,7 +1,15 @@
 package main.kotlin.com.olddragon.model.character.raca
 
-class Halfling : RacaBase(
-    nome = "Halfling",
-    bonusAtributos = mapOf("Destreza" to 1, "Força" to -1),
-    descricao = "Pequenos, ágeis e sorrateiros."
-)
+class Halfling : Raca {
+    override val nome = "Halfling"
+    override val movimento = 6
+    override val infravisao = 18
+    override val alinhamento = "Ordeiro ou Neutro"
+
+    override fun aplicarBonusAtributos(atributos: MutableMap<String, Int>) {
+        atributos["Destreza"] = atributos["Destreza"]!! + 2
+        atributos["Força"] = atributos["Força"]!! - 1
+    }
+
+    override fun habilidadesEspeciais() = listOf("Furtividade natural", "Bônus contra criaturas grandes")
+}

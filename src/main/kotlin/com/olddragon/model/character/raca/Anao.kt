@@ -1,7 +1,15 @@
 package main.kotlin.com.olddragon.model.character.raca
 
-class Anao : RacaBase(
-    nome = "Anão",
-    bonusAtributos = mapOf("Constituição" to 2, "Carisma" to -1),
-    descricao = "Resistentes e teimosos, mas pouco carismáticos."
-)
+class Anao : Raca {
+    override val nome = "Anão"
+    override val movimento = 6
+    override val infravisao = 18
+    override val alinhamento = "Ordeiro"
+
+    override fun aplicarBonusAtributos(atributos: MutableMap<String, Int>) {
+        atributos["Constituição"] = atributos["Constituição"]!! + 2
+        atributos["Carisma"] = atributos["Carisma"]!! - 1
+    }
+
+    override fun habilidadesEspeciais() = listOf("Resistência a venenos", "Conhecimento de pedra")
+}
